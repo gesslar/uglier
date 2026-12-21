@@ -21,23 +21,23 @@ export default defineConfig({
       sidebar: [
         {
           label: "Quick Start",
-          autogenerate: {directory: "quick-start"},
+          items: [{autogenerate: {directory: "quick-start"}}],
         },
         {
           label: "Configs",
-          autogenerate: {directory: "configs"},
+          items: [{autogenerate: {directory: "configs"}}],
         },
         {
           label: "Customization",
-          autogenerate: {directory: "customization"},
+          items: [{autogenerate: {directory: "customization"}}],
         },
         {
           label: "Reference",
-          autogenerate: {directory: "reference"},
+          items: [{autogenerate: {directory: "reference"}}],
         },
         {
           label: "Nerds",
-          autogenerate: {directory: "nerds"},
+          items: [{autogenerate: {directory: "nerds"}}],
         },
         {
           label: "Testimonials",
