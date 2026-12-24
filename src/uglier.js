@@ -83,7 +83,7 @@
 /**
  * ESLint rule severity or configuration
  *
- * @typedef {("off" | "warn" | "error" | 0 | 1 | 2 | [("off" | "warn" | "error" | 0 | 1 | 2), ...Array<string | number | boolean | object>])} RuleEntry
+ * @typedef {("off" | "warn" | "error" | 0 | 1 | 2 | [("off" | "warn" | "error" | 0 | 1 | 2), ...Array<unknown>])} RuleEntry
  */
 
 /**
