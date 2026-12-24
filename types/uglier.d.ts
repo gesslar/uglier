@@ -18,7 +18,7 @@ export type ConfigName = "lints-js" | "lints-jsdoc" | "languageOptions" | "web" 
 /**
  * ESLint rule severity or configuration
  */
-export type RuleEntry = ("off" | "warn" | "error" | 0 | 1 | 2 | [("off" | "warn" | "error" | 0 | 1 | 2), ...Array<string | number | boolean | object>]);
+export type RuleEntry = ("off" | "warn" | "error" | 0 | 1 | 2 | [("off" | "warn" | "error" | 0 | 1 | 2), ...Array<unknown>]);
 /**
  * ESLint rule overrides map
  */
