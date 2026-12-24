@@ -13,7 +13,7 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./src/types/uglier.d.ts",
+      "types": "./types/uglier.d.ts",
       "default": "./src/uglier.js"
     }
   },
@@ -22,6 +22,7 @@
   },
   "files": [
     "src",
+    "types",
     "bin",
     "LICENSE.txt"
   ],
@@ -56,19 +57,24 @@
   },
   "dependencies": {
     "@gesslar/colours": ">=1.0.0",
-    "@gesslar/toolkit": ">=5.9.1",
+    "@gesslar/toolkit": ">=6.0.4",
     "@skarab/detect-package-manager": ">=1.0.0",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "eslint-plugin-astro": "^3.2.1",
-    "eslint-plugin-jsdoc": ">=65.3.0",
-    "globals": ">=17.13.0"
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsdoc": ">=65.9.3",
+    "globals": ">=17.15.1"
   },
   "devDependencies": {
-    "@gesslar/uglier": "^2.3.1",
-    "eslint": ">=10.12.0",
-    "typescript": "^6.0.2"
+    "@gesslar/uglier": "^2.4.2",
+    "eslint": ">=10.17.0",
+    "typescript": "^7.1.2"
   },
   "allowScripts": {
-    "@gesslar/toolkit@5.9.1": true
+    "@gesslar/toolkit@6.0.4": true
+  },
+  "overrides": {
+    "eslint-plugin-jsdoc": {
+      "typescript": "$typescript"
+    }
   }
 }

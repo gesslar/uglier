@@ -5,10 +5,10 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "rootDir": "src",
-    "declarationDir": "src/types",
+    "declarationDir": "types",
     "strict": false,
-    "moduleResolution": "node16",
-    "module": "node16",
+    "moduleResolution": "bundler",
+    "module": "preserve",
     "target": "es2022",
     "skipLibCheck": true
   },
