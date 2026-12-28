@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "uglier",
-      tagline: "Opinionated, composable ESLint flat configs for the rest of us.",
+      description: "Opinionated, composable ESLint flat configs for the rest of us.",
       favicon: "/favicon.svg",
       social: [
         {icon: "github", label: "GitHub", href: "https://github.com/gesslar/uglier"},

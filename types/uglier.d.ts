@@ -1,33 +1,83 @@
 /**
- * Compose ESLint configuration from named config blocks
+ * @file eslint-config-uglier - A composable ESLint configuration system
  *
- * @param {UglierOptions} [options] - Composition options
- * @returns {Array<FlatConfig>} ESLint flat config array
- */
-export default function _default(options?: UglierOptions): Array<FlatConfig>;
-/**
- * All available config block names
+ * @description
+ * This module provides a flexible, composable approach to ESLint configuration
+ * using named config blocks that can be mixed and matched for different
+ * project types and environments.
  *
- * @type {Array<ConfigName>}
- */
-export const availableConfigs: Array<ConfigName>;
-/**
- * Available config block names
+ * @example
+ * // Basic usage with default configs
+ * import uglify from "@gesslar/uglier"
+ *
+ * export default [
+ *   ...uglify({
+ *     with: ["lints-js", "lints-jsdoc"]
+ *   })
+ * ]
+ *
+ * @example
+ * // Tauri project with custom file patterns
+ * import uglify from "@gesslar/uglier"
+ *
+ * export default [
+ *   ...uglify({
+ *     with: ["lints-js", "lints-jsdoc", "tauri"],
+ *     options: {
+ *       "lints-js": { files: ["src/**\/*.js"] },
+ *       "tauri": { files: ["src/**\/*.js"] }
+ *     }
+ *   })
+ * ]
+ *
+ * @example
+ * // Using without to exclude configs
+ * import uglify from "@gesslar/uglier"
+ *
+ * export default [
+ *   ...uglify({
+ *     with: ["lints-js", "lints-jsdoc", "node"],
+ *     without: ["lints-jsdoc"],  // Exclude JSDoc rules
+ *   })
+ * ]
+ *
+ * @example
+ * // Override specific rules
+ * import uglify from "@gesslar/uglier"
+ *
+ * export default [
+ *   ...uglify({
+ *     with: ["lints-js"],
+ *     options: {
+ *       "lints-js": {
+ *         indent: 4,
+ *         maxLen: 120,
+ *         overrides: {
+ *           "@stylistic/semi": ["error", "always"]
+ *         }
+ *       }
+ *     }
+ *   })
+ * ]
+ *
+ * available-configs
+ *
+ * - lints-js: Core stylistic rules (indent, spacing, quotes, etc.)
+ * - lints-jsdoc: JSDoc documentation requirements
+ * - languageOptions: Base ECMAScript language configuration
+ * - web: Browser globals (window, document, etc.)
+ * - node: Node.js globals (process, require, fetch, Headers)
+ * - react: React globals (browser + React, ReactDOM)
+ * - tauri: Tauri app globals (browser + __TAURI__)
+ * - vscode-extension: VSCode extension API (acquireVsCodeApi)
+ * - cjs-override: CommonJS file handling (.cjs files)
+ * - mjs-override: ES Module file handling (.mjs files)
  */
 export type ConfigName = "lints-js" | "lints-jsdoc" | "languageOptions" | "web" | "node" | "react" | "docusaurus" | "starlight" | "tauri" | "vscode-extension" | "cjs-override" | "mjs-override";
-/**
- * ESLint rule severity or configuration
- */
-export type RuleEntry = ("off" | "warn" | "error" | 0 | 1 | 2 | [("off" | "warn" | "error" | 0 | 1 | 2), ...Array<string | number | boolean | object>]);
-/**
- * ESLint rule overrides map
- */
+export type RuleEntry = ("off" | "warn" | "error" | 0 | 1 | 2 | [("off" | "warn" | "error" | 0 | 1 | 2), ...Array<unknown>]);
 export type RuleOverrides = {
     [ruleName: string]: RuleEntry;
 };
-/**
- * Options for the lints-js config block
- */
 export type LintsJsOptions = {
     /**
      * - Glob patterns for files to lint
@@ -50,9 +100,6 @@ export type LintsJsOptions = {
      */
     overrides?: RuleOverrides;
 };
-/**
- * Options for the lints-jsdoc config block
- */
 export type LintsJsdocOptions = {
     /**
      * - Glob patterns for files to lint
@@ -67,9 +114,6 @@ export type LintsJsdocOptions = {
      */
     overrides?: RuleOverrides;
 };
-/**
- * Options for the languageOptions config block
- */
 export type LanguageOptionsOptions = {
     /**
      * - ECMAScript version (default: "latest")
@@ -86,9 +130,6 @@ export type LanguageOptionsOptions = {
         [name: string]: "readonly" | "writable" | "off";
     };
 };
-/**
- * Options for environment config blocks (web, node, react, tauri, vscode-extension)
- */
 export type EnvironmentOptions = {
     /**
      * - Glob patterns for files to lint
@@ -105,9 +146,6 @@ export type EnvironmentOptions = {
         [name: string]: "readonly" | "writable" | "off";
     };
 };
-/**
- * Options for module override config blocks (cjs-override, mjs-override)
- */
 export type ModuleOverrideOptions = {
     /**
      * - Glob patterns for files to lint
@@ -118,9 +156,6 @@ export type ModuleOverrideOptions = {
      */
     ignores?: string | Array<string>;
 };
-/**
- * Per-config options map
- */
 export type PerConfigOptions = {
     "lints-js"?: LintsJsOptions;
     "lints-jsdoc"?: LintsJsdocOptions;
@@ -135,9 +170,6 @@ export type PerConfigOptions = {
     "cjs-override"?: ModuleOverrideOptions;
     "mjs-override"?: ModuleOverrideOptions;
 };
-/**
- * Options for composing ESLint configurations
- */
 export type UglierOptions = {
     /**
      * - Config names to include (default: ["lints-js", "lints-jsdoc"])
@@ -152,9 +184,6 @@ export type UglierOptions = {
      */
     options?: PerConfigOptions;
 };
-/**
- * An ESLint flat config object
- */
 export type FlatConfig = {
     /**
      * - Config name for debugging
@@ -189,3 +218,16 @@ export type FlatConfig = {
      */
     settings?: object;
 };
+/**
+ * Compose ESLint configuration from named config blocks
+ *
+ * @param {UglierOptions} [options] - Composition options
+ * @returns {Array<FlatConfig>} ESLint flat config array
+ */
+export default function (options?: UglierOptions): Array<FlatConfig>;
+/**
+ * All available config block names
+ *
+ * @type {Array<ConfigName>}
+ */
+export declare const availableConfigs: Array<ConfigName>;
