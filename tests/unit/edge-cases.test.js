@@ -300,4 +300,55 @@ describe("Edge Cases", () => {
       await importGeneratedConfig(configPath)
     })
   })
+
+  describe("Target Names Containing Regex Characters", () => {
+    let originalCwd
+
+    beforeEach(async() => {
+      originalCwd = process.cwd()
+      process.chdir(TEST_DIR)
+
+      await cp(
+        join(FIXTURES_DIR, "package.json"),
+        join(TEST_DIR, "package.json")
+      )
+
+      await cp(
+        join(FIXTURES_DIR, "regex-chars-config.js"),
+        join(TEST_DIR, "eslint.config.js")
+      )
+    })
+
+    afterEach(async() => {
+      process.chdir(originalCwd)
+
+      try {
+        await rm(join(TEST_DIR, "eslint.config.js"))
+        await rm(join(TEST_DIR, "package.json"))
+      } catch {
+        // Ignore
+      }
+    })
+
+    it("should match the target name literally when cleaning options", async() => {
+      const result = await removeFromConfig(["react+"])
+
+      assert.equal(result.success, true)
+      assert.deepEqual(result.removedTargets, ["react+"])
+      assert.deepEqual(result.removedOptions, ["react+"])
+
+      const configPath = join(TEST_DIR, "eslint.config.js")
+      const content = await readFile(configPath, "utf-8")
+
+      // The "react+" target and its override should be gone
+      assert.doesNotMatch(content, /"react\+"/)
+      assert.doesNotMatch(content, /extra\/\*\*\/\*\.jsx/)
+      // The similarly named "react" target and its override should remain
+      assert.match(content, /^\s*"react",/m)
+      assert.match(content, /"react":\s*\{/)
+      assert.match(content, /client\/\*\*\/\*\.jsx/)
+
+      await importGeneratedConfig(configPath)
+    })
+  })
 })
