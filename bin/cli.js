@@ -45,6 +45,16 @@ function parseTargetsFromConfig(content) {
 }
 
 /**
+ * Escape a string so it matches literally inside a regular expression
+ *
+ * @param {string} string - Text to escape
+ * @returns {string} Text with regex metacharacters escaped
+ */
+function escapeRegExp(string) {
+  return RegExp.escape(string)
+}
+
+/**
  * Get install command for detected package manager
  *
  * @returns {Promise<{manager: string, installCmd: string}>} Package manager info
@@ -495,7 +505,7 @@ export async function removeFromConfig(targets = []) {
   if(optionsMatch) {
     for(const target of targetsToRemove) {
       // Find the start of this target's override entry
-      const targetPattern = new RegExp(`[\\s,]*(?:\\/\\/[^\\n]*\\n\\s*)?["']${target}["']:\\s*\\{`)
+      const targetPattern = new RegExp(`[\\s,]*(?:\\/\\/[^\\n]*\\n\\s*)?["']${escapeRegExp(target)}["']:\\s*\\{`)
       const targetMatch = targetPattern.exec(newContent)
 
       if(targetMatch) {
